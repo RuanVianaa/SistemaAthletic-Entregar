@@ -4,62 +4,72 @@ Sistema simples de cadastro de alunos de academia, desenvolvido em C# (WinForms)
 
 🧾 Funcionalidades
 
-Login de usuário
+  Login de usuário
 
-Cadastro de alunos
+  Cadastro de alunos
 
-Listagem e busca de alunos
+  Listagem e busca de alunos
 
-Alteração de dados
+  Alteração de dados
 
-Exclusão de alunos
+  Exclusão de alunos
 
-Associação de aluno a um plano
+  Associação de aluno a um plano
+
+__________________________________________________________________________________
 
 🗄️ Banco de Dados
 
-O sistema utiliza MySQL com as seguintes tabelas:
+  O sistema utiliza MySQL com as seguintes tabelas:
 
-usuarios – controle de login
+    usuarios – controle de login
 
-planos – planos da academia
+    planos – planos da academia
 
-alunos – dados dos alunos
+    alunos – dados dos alunos
 
-As tabelas são relacionadas por chave estrangeira.
+    As tabelas são relacionadas por chave estrangeira.
+
+__________________________________________________________________________________
 
 ⚙️ Tecnologias Utilizadas
 
-C# (Windows Forms)
+  C# (Windows Forms)
 
-MySQL
+  MySQL
 
-MySQL Workbench
+  MySQL Workbench
 
-Stored Procedures
+  Stored Procedures
+
+__________________________________________________________________________________
 
 🔄 Stored Procedures
 
-sp_insereAluno
+    sp_insereAluno
 
-sp_listaAlunos
+    sp_listaAlunos
 
-sp_alteraAluno
+    sp_alteraAluno
 
-sp_removeAluno
+    sp_removeAluno
 
-sp_consultaLogin
+    sp_consultaLogin
+
+__________________________________________________________________________________
 
 ▶️ Como Executar
 
-Criar o banco de dados no MySQL
+  Criar o banco de dados no MySQL
 
-Executar os scripts das tabelas e stored procedures
+  Executar os scripts das tabelas e stored procedures
 
-Configurar a string de conexão no projeto
+  Configurar a string de conexão no projeto
 
-Executar o projeto no Visual Studio
+  Executar o projeto no Visual Studio
+
+__________________________________________________________________________________
 
 📚 Observação
 
-Projeto desenvolvido para fins acadêmicos, seguindo os requisitos da disciplina.
+  Projeto desenvolvido para fins acadêmicos, seguindo os requisitos da disciplina.

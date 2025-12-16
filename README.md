@@ -1,132 +1,65 @@
-# Sistema de Cadastro de Bandas
+AthleticSystem
 
-Sistema desktop desenvolvido em C# Windows Forms para gerenciamento e cadastro de bandas musicais.
+Sistema simples de cadastro de alunos de academia, desenvolvido em C# (WinForms) com MySQL, utilizando tabelas relacionadas e stored procedures.
 
-## 📋 Descrição
+🧾 Funcionalidades
 
-Este projeto é um sistema de cadastro que permite gerenciar informações sobre bandas musicais, incluindo nome, número de integrantes, ranking e gênero musical. O sistema utiliza MySQL como banco de dados e oferece uma interface gráfica intuitiva para cadastro e busca de informações.
+Login de usuário
 
-## 🚀 Tecnologias Utilizadas
+Cadastro de alunos
 
-- **C# (.NET Framework)** - Linguagem de programação
-- **Windows Forms** - Framework para interface gráfica
-- **MySQL 8.1.0** - Sistema de gerenciamento de banco de dados
-- **ADO.NET** - Acesso a dados
-- **Visual Studio** - IDE de desenvolvimento
+Listagem e busca de alunos
 
-## 📦 Dependências
+Alteração de dados
 
-O projeto utiliza as seguintes bibliotecas NuGet:
+Exclusão de alunos
 
-- MySql.Data 8.1.0
+Associação de aluno a um plano
 
+🗄️ Banco de Dados
 
-## 🗄️ Estrutura do Banco de Dados
+O sistema utiliza MySQL com as seguintes tabelas:
 
-O sistema utiliza duas tabelas principais:
+usuarios – controle de login
 
-### Tabela `generos`
-- `idgenero` (INT, AUTO_INCREMENT, PRIMARY KEY)
-- `genero` (VARCHAR(45))
+planos – planos da academia
 
-Gêneros pré-cadastrados: Rock, Metal, Pagode, Gospel, Funk
+alunos – dados dos alunos
 
-### Tabela `bandas`
-- `idbandas` (INT, AUTO_INCREMENT, PRIMARY KEY)
-- `nome` (VARCHAR(45))
-- `integrantes` (INT)
-- `ranking` (INT)
-- `fk_genero` (INT, FOREIGN KEY)
+As tabelas são relacionadas por chave estrangeira.
 
-### Stored Procedures
+⚙️ Tecnologias Utilizadas
 
-- `sp_insereBanda` - Insere uma nova banda no banco
-- `sp_listaBandas` - Lista todas as bandas com seus gêneros
-- `sp_listaGeneros` - Lista todos os gêneros disponíveis
+C# (Windows Forms)
 
-## ⚙️ Instalação e Configuração
+MySQL
 
-### Pré-requisitos
+MySQL Workbench
 
-- Visual Studio 2019 ou superior
-- MySQL Server 8.0 ou superior
-- .NET Framework 4.7.2 ou superior
+Stored Procedures
 
-### Passo a Passo
+🔄 Stored Procedures
 
-1. **Clone o repositório**
-   ```bash
-   git clone <url-do-repositorio>
-   cd "Semana 12 - Projeto CSharp - Modelo"
-   ```
+sp_insereAluno
 
-2. **Configure o Banco de Dados**
-   - Abra o MySQL Workbench ou outro cliente MySQL
-   - Execute o script `DumpBancoCadastro.sql` para criar as tabelas e procedures
-   ```sql
-   source DumpBancoCadastro.sql
-   ```
+sp_listaAlunos
 
-3. **Configure a String de Conexão**
-   - Abra o arquivo `App.config` no projeto SistemaCadastro
-   - Atualize a string de conexão com suas credenciais do MySQL
-   ```xml
-   <connectionStrings>
-     <add name="MySqlConnection" 
-          connectionString="Server=localhost;Database=cadastro;Uid=root;Pwd=sua_senha;" 
-          providerName="MySql.Data.MySqlClient"/>
-   </connectionStrings>
-   ```
+sp_alteraAluno
 
-4. **Restaure os Pacotes NuGet**
-   - No Visual Studio, clique com o botão direito na solução
-   - Selecione "Restore NuGet Packages"
+sp_removeAluno
 
-5. **Compile e Execute**
-   - Pressione `F5` ou clique em "Start" no Visual Studio
+sp_consultaLogin
 
-## 🎯 Funcionalidades
+▶️ Como Executar
 
-- ✅ **Cadastro de Bandas** - Adicione novas bandas com informações completas
-- 🔍 **Busca de Bandas** - Pesquise bandas cadastradas
-- 📝 **Alteração de Dados** - Edite informações de bandas existentes
-- 🗑️ **Remoção de Bandas** - Exclua registros do sistema
-- 🎵 **Gerenciamento de Gêneros** - Adicione novos gêneros musicais
-- 📊 **Visualização em Lista** - Veja todas as bandas cadastradas
+Criar o banco de dados no MySQL
 
-## 📁 Estrutura do Projeto
+Executar os scripts das tabelas e stored procedures
 
-```
-SistemaCadastro/
-├── Program.cs              # Ponto de entrada da aplicação
-├── Sistema.cs              # Lógica principal do formulário
-├── Sistema.Designer.cs     # Designer do Windows Forms
-├── App.config             # Configurações da aplicação
-├── packages.config        # Configuração de pacotes NuGet
-└── Properties/            # Propriedades do projeto
-    ├── AssemblyInfo.cs
-    ├── Resources.resx
-    └── Settings.settings
-```
+Configurar a string de conexão no projeto
 
-## 🎨 Interface
+Executar o projeto no Visual Studio
 
-O sistema possui uma interface com navegação por abas:
+📚 Observação
 
-- **Aba Cadastro** - Formulário para inserir novas bandas
-- **Aba Busca** - Interface para pesquisar e visualizar bandas cadastradas
-
-A navegação é facilitada por botões laterais com indicador visual de aba selecionada.
-
-
-## 📝 Licença
-
-Este projeto é um trabalho acadêmico desenvolvido para fins educacionais.
-
-## 👥 Autor
-
-Desenvolvido como projeto do curso de Linguagem I
-
----
-
-**Nota**: Este é um projeto modelo para fins educacionais. Certifique-se de implementar as validações e tratamento de erros adequados antes de usar em produção.
+Projeto desenvolvido para fins acadêmicos, seguindo os requisitos da disciplina.
